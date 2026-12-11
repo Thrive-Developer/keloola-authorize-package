@@ -11,6 +11,15 @@ class KeloolaSsoAuthorizeServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        $this->app->afterResolving('mail.manager', function ($manager) {
+            $manager->extend('keloola', fn (array $config = []) => new \Keloola\KeloolaSsoAuthorize\Mail\KeloolaTransport(
+                $this->app->make(\Keloola\KeloolaSsoAuthorize\Services\SharedMailClient::class)
+            ));
+        });
+        if (config('mail.mailers.keloola') === null) {
+            config(['mail.mailers.keloola' => ['transport' => 'keloola']]);
+        }
+
         if (config('keloolauthorize.integration.enabled', false)) {
             $this->loadRoutesFrom(__DIR__.'/../routes/integration.php');
         }

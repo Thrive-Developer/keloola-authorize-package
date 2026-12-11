@@ -4,6 +4,10 @@
  * You can place your custom package configuration in here.
  */
 return [
+    'shared_mail' => [
+        'base_url' => env('KELOOLA_AUTH_SSO_HOST'),
+        'token' => env('KELOOLA_SHARED_MAIL_TOKEN'),
+    ],
     // Disabled by default: existing installations expose no new routes.
     'integration' => [
         'enabled' => env('KELOOLA_SSO_INTEGRATION_ENABLED', false),
