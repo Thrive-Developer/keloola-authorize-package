@@ -50,10 +50,17 @@ class KeloolaAuthMiddleware
 
             $sso_company = current(array_filter($application->organizations, fn ($filter) => $filter->id == $application->default_organization));
 
-            //Check Subscription Actived
-            $subscribtion = current($sso_company->subscriptions) ?? $sso_company?->subscriptions;
-            if(empty($subscribtion)) return $this->unauthorizedResponse(__('keloolauthorize::message.empty_subscribtion'));
-            if($subscribtion->status != 'active') return $this->unauthorizedResponse(__('keloolauthorize::message.expired_subscribtion'), '/dashboard?renew='.rawurlencode((string) $subscribtion?->sub_id));
+            if (($application->kind ?? null) === 'service_backend') {
+                $serviceAccess = is_object($sso_company) ? ($sso_company->service_access ?? null) : null;
+                if (empty($serviceAccess) || ($serviceAccess->status ?? null) !== 'active') {
+                    return $this->unauthorizedResponse(__('keloolauthorize::message.empty_subscribtion'));
+                }
+            } else {
+                //Check Subscription Actived
+                $subscribtion = is_object($sso_company) ? (current($sso_company->subscriptions) ?? $sso_company?->subscriptions) : null;
+                if(empty($subscribtion)) return $this->unauthorizedResponse(__('keloolauthorize::message.empty_subscribtion'));
+                if($subscribtion->status != 'active') return $this->unauthorizedResponse(__('keloolauthorize::message.expired_subscribtion'), '/dashboard?renew='.rawurlencode((string) $subscribtion?->sub_id));
+            }
         } 
 
         if(empty($sso_data->data->applications)) return $this->unauthorizedResponse(__('keloolauthorize::message.empty_applications'));

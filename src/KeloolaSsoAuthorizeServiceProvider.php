@@ -24,6 +24,10 @@ class KeloolaSsoAuthorizeServiceProvider extends ServiceProvider
             $this->loadRoutesFrom(__DIR__.'/../routes/integration.php');
         }
 
+        if (config('keloolauthorize.templates.enabled', false)) {
+            $this->loadRoutesFrom(__DIR__.'/../routes/templates.php');
+        }
+
         $this->app['router']->aliasMiddleware('keloola.scope', \Keloola\KeloolaSsoAuthorize\Http\Middleware\KeloolaScopeMiddleware::class);
         /*
          * Optional methods to load your package assets

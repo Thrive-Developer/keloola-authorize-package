@@ -26,6 +26,19 @@ return [
             'group_attribute' => null,
         ],
     ],
+    // Disabled by default: enable in apps that expose document definitions to Keloola Templates.
+    'templates' => [
+        'enabled' => env('KELOOLA_TEMPLATES_DEFINITIONS_ENABLED', false),
+        'base_url' => env('KELOOLA_TEMPLATES_URL', ''),
+        'timeout' => (int) env('KELOOLA_TEMPLATES_TIMEOUT', 30),
+        'app_id' => env('KELOOLA_TEMPLATES_SOURCE_APP_ID'),
+        'prefix' => 'api/integrations',
+        'path' => 'template-definitions',
+        // Array of definitions or path to a JSON file containing definitions.
+        'definitions' => [],
+        // Optional class implementing Keloola\KeloolaSsoAuthorize\Templates\TemplateDefinitionProvider.
+        'provider' => null,
+    ],
 
 
     'keloola_auth_app_id'               => env('KELOOLA_AUTH_APP_ID',''),
